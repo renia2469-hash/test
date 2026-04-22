@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Układacz - Inteligentny Plan Dnia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i data-lucide="calendar-range" class="icon-brand"></i>
+                <h1>Układacz</h1>
+            </div>
+            <p class="subtitle">Twój inteligentny asystent produktywności</p>
+        </header>
+
+        <main>
+            <section class="controls-panel">
+                <div class="card glass">
+                    <h2><i data-lucide="settings-2"></i> Ustawienia Dnia</h2>
+                    <div class="time-range-inputs">
+                        <div class="input-group">
+                            <label for="day-start">Początek</label>
+                            <input type="time" id="day-start" value="08:00">
+                        </div>
+                        <div class="input-group">
+                            <label for="day-end">Koniec</label>
+                            <input type="time" id="day-end" value="18:00">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card glass task-input-card">
+                    <h2><i data-lucide="plus-circle"></i> Nowe Zadanie</h2>
+                    <form id="task-form">
+                        <div class="input-group">
+                            <label for="task-name">Nazwa zadania</label>
+                            <input type="text" id="task-name" placeholder="np. Napisać raport" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="task-duration">Czas trwania (min)</label>
+                                <input type="number" id="task-duration" min="5" step="5" value="30">
+                            </div>
+                            <div class="input-group">
+                                <label for="task-priority">Priorytet</label>
+                                <select id="task-priority">
+                                    <option value="1">Niski</option>
+                                    <option value="2" selected>Średni</option>
+                                    <option value="3">Wysoki</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group checkbox-group">
+                            <label class="switch">
+                                <input type="checkbox" id="is-fixed">
+                                <span class="slider round"></span>
+                            </label>
+                            <span>Stała godzina?</span>
+                        </div>
+
+                        <div id="fixed-time-container" class="input-group hidden">
+                            <label for="fixed-time">Godzina rozpoczęcia</label>
+                            <input type="time" id="fixed-time">
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <i data-lucide="sparkles"></i> Dodaj do planu
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="timeline-panel">
+                <div class="timeline-header">
+                    <h2><i data-lucide="layout-list"></i> Twój Harmonogram</h2>
+                    <button id="clear-tasks" class="btn-secondary">Wyczyść wszystko</button>
+                </div>
+                <div id="timeline" class="timeline-container">
+                    <!-- Zadania będą wstrzykiwane tutaj przez JS -->
+                    <div class="empty-state">
+                        <i data-lucide="clipboard-list"></i>
+                        <p>Dodaj zadania, aby wygenerować plan</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
